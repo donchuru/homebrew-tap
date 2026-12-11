@@ -5,6 +5,11 @@ class Ledgers < Formula
   sha256 "9a6dbbe1a38df09f55ef20e88f76b1e89936163348ede73ad5903a0f67faf5cc"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   depends_on "go" => :build
   depends_on :macos
 
