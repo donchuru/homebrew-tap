@@ -17,10 +17,17 @@ jobs:
   test-bot:
     strategy:
       matrix:
-        # ledgers is macOS-only. A bottle also installs on newer macOS versions,
-        # so the macos-15 bottle covers 15 and up and macos-26 matches 26 exactly.
+        # A macOS bottle also installs on newer macOS versions, so the macos-15
+        # bottle covers 15 and up and macos-26 matches 26 exactly. The ubuntu
+        # job builds the x86_64 Linux bottle.
         os: [ macos-15, macos-26 ]
+        include:
+          - os: ubuntu-latest
+            container:
+              image: ghcr.io/homebrew/brew:main
+              options: --privileged
     runs-on: ${{ matrix.os }}
+    container: ${{ fromJSON(toJSON(matrix.container)) }} # zizmor: ignore[unpinned-images]
     permissions:
       actions: read
       checks: read
